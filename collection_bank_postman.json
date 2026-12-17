@@ -1,0 +1,28 @@
+{
+"info": {"name": "Bank Application", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+"item": [
+{"name": "client", "item": [
+{"name": "Listar clientes", "request": {"method": "GET", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8001/api/clients"}},
+{"name": "Obtener cliente", "request": {"method": "GET", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8001/api/clients/1"}},
+{"name": "Crear cliente", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8001/api/clients", "body": {"mode": "raw", "raw": "{\"dni\": \"1234567890\", \"name\": \"Jose Lema\", \"password\": \"1234\", \"gender\": \"M\", \"age\": 30, \"address\": \"Otavalo\", \"phone\": \"098254785\", \"active\": true}"}}},
+{"name": "Actualizar cliente", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8001/api/clients/1", "body": {"mode": "raw", "raw": "{\"id\": 1, \"dni\": \"1234567890\", \"name\": \"Jose Lema\", \"password\": \"1234\", \"gender\": \"M\", \"age\": 30, \"address\": \"Otavalo\", \"phone\": \"098254785\", \"active\": true}"}}},
+{"name": "Cambiar estado cliente", "request": {"method": "PATCH", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8001/api/clients/1", "body": {"mode": "raw", "raw": "{\"active\": false}"}}},
+{"name": "Borrar cliente", "request": {"method": "DELETE", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8001/api/clients/1"}}
+]},
+{"name": "account", "item": [
+{"name": "Listar cuentas", "request": {"method": "GET", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8000/api/accounts"}},
+{"name": "Obtener cuenta", "request": {"method": "GET", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8000/api/accounts/1"}},
+{"name": "Crear cuenta", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8000/api/accounts", "body": {"mode": "raw", "raw": "{\"number\": \"478758\", \"type\": \"Ahorros\", \"initialAmount\": 100.0, \"active\": true, \"clientId\": 1}"}}},
+{"name": "Actualizar cuenta", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8000/api/accounts/1", "body": {"mode": "raw", "raw": "{\"id\": 1, \"number\": \"478758\", \"type\": \"Ahorros\", \"initialAmount\": 100.0, \"active\": true, \"clientId\": 1}"}}},
+{"name": "Cambiar estado cuenta", "request": {"method": "PATCH", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8000/api/accounts/1", "body": {"mode": "raw", "raw": "{\"active\": false}"}}},
+{"name": "Borrar cuenta", "request": {"method": "DELETE", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8000/api/accounts/1"}}
+]},
+{"name": "transactions", "item": [
+{"name": "Listar movimientos", "request": {"method": "GET", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8000/api/transactions"}},
+{"name": "Obtener movimiento", "request": {"method": "GET", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8000/api/transactions/1"}},
+{"name": "Crear movimiento (deposito)", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8000/api/transactions", "body": {"mode": "raw", "raw": "{\"accountId\": 1, \"amount\": 50}"}}},
+{"name": "Crear movimiento (retiro)", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8000/api/transactions", "body": {"mode": "raw", "raw": "{\"accountId\": 1, \"amount\": -30}"}}},
+{"name": "Reporte por cliente", "request": {"method": "GET", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "http://localhost:8000/api/transactions/clients/1/report?dateTransactionStart=2026-01-01&dateTransactionEnd=2026-12-31"}}
+]}
+]
+}
